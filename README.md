@@ -4,4 +4,4 @@
 
 安裝：把所有檔案放在專案最外層，到 Settings → Pages，Branch 選 main 後儲存。
 
-標籤辨識使用 Tesseract OCR、tesseract.js（Apache License 2.0），ocr-worker.js 有修改一處語言名稱的讀取錯誤。
+標籤辨識使用 PaddleOCR PP-OCRv5（Apache License 2.0，ONNX 模型取自 jingsongliujing/OnnxOCR）與 ONNX Runtime Web（MIT License）。辨識在手機上進行，照片不會送出。
