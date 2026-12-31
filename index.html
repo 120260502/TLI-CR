@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 【客訴退貨】只能上傳到 GitHub 的 TLI-CR 專案，檔名要改成 index.html。玻璃版 2026/12/31 -->
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>TLI-CR 客訴退貨</title>
 <meta name="claude:search" content="TLI-CR 客訴退貨是手機 App 樣式的品管追蹤工具。以五關處理每件客訴或退貨：拍標籤帶入品名與規格、分析異常、計算良品與不良品卷數、分配繳庫倉別、改善與長期追蹤；另有今日待辦、統計圖表與資料檢查。米色底、青綠與深藍配色，首頁以膜捲圖呈現未結案件。需設定開啟密碼。Complaint and returns workflow, CAPA tracker, quality app.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
@@ -91,6 +92,26 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,5
 <dialog id="ocr"><div class="dh"><h2>辨識標籤</h2><button data-x aria-label="關閉">×</button></div><div class="db"><p class="hint" id="oP"></p><canvas id="cv"></canvas><button class="btn pri" id="oGo">辨識並帶入</button><button class="btn txt" id="oNo">不辨識，自己輸入</button></div></dialog>
 <style>.pk{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}.pk .no{color:#767c8c;font-weight:400}.pk svg{flex:none;color:var(--brand)}
 #wsel{height:88dvh}#wsel[open]{display:flex;flex-direction:column;overflow:hidden}.wh{padding:10px 20px 6px}#wl{overflow-y:auto;flex:1;padding:0 20px 24px;display:grid;align-content:start;gap:8px}.wo{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;min-height:52px;background:#fff;border-radius:16px;padding:8px 14px;font-size:17px;font-weight:600;box-shadow:0 1px 2px #1f2a4a14}.wo small{font-weight:700;color:var(--brand)}.wo[aria-pressed=true] small{color:#fff}</style>
+<style>
+/* ===== 玻璃質感：只加透光、亮邊、光澤、陰影；字型、字色、配色、排版都沿用上面 ===== */
+:root{--gl:linear-gradient(155deg,#fffffff2,#ffffff9e 62%,#ffffffd1);--gs:inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffffd9,inset 0 -12px 22px -10px #ffffffe6,0 0 0 1px #1f2a4a0f,0 2px 5px #1f2a4a12,0 14px 30px -6px #1f2a4a29;--gloss:linear-gradient(180deg,#ffffff38,#ffffff12 48%,#fff0 50%,#0000000f);--gb:inset 0 1.5px 0 #ffffff80,inset 0 0 0 1px #ffffff2e,0 8px 18px -5px #1f2a4a59;--hero:inset 0 1.5px 0 #ffffff8c,inset 0 0 0 1px #ffffff33,0 16px 30px -8px #1f2a4a61;--tile:linear-gradient(180deg,#ffffff9e,#ffffff1f 55%,#ffffff4d);--ts:inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffff99,0 6px 14px -4px #1f2a4a29}
+.box,.c,.tools,.pan,.emp,.lot,.wo:not([aria-pressed=true]),.cash{background:var(--gl);box-shadow:var(--gs)}.nw{box-shadow:var(--gs)}.nw:not(.al){background:var(--gl)}.nw.al{background-image:var(--tile)}
+.none{box-shadow:inset 0 1.5px 0 #fff,0 14px 30px -6px #1f2a4a1f}
+.hero,.res{box-shadow:var(--hero)}.hero,.res div{background-image:var(--gloss)}
+.film button{background-image:var(--tile);box-shadow:var(--ts)}
+.btn:not(.pri):not(.txt){background:linear-gradient(180deg,#fff,#ffffffa6);box-shadow:inset 0 2px 0 #fff,0 5px 12px -3px #1f2a4a29}
+.btn.pri{background-image:var(--gloss);box-shadow:var(--gb)}.pl{background-image:var(--gloss);box-shadow:var(--gb)}
+.inp{box-shadow:inset 0 2px 4px #1f2a4a14,0 1px 0 #fff}
+.chips button,.sg button{box-shadow:inset 0 1.5px 0 #fff,0 4px 10px -2px #1f2a4a24}.chips [aria-pressed=true],.sg [aria-pressed=true]{background-image:var(--gloss)!important;box-shadow:var(--gb)}
+.sgm{box-shadow:inset 0 2px 4px #1f2a4a1a,0 1px 0 #fff}.miss,.good{box-shadow:inset 0 1.5px 0 #ffffffcc,0 4px 10px -3px #1f2a4a1f}
+.steps span{box-shadow:inset 0 1.5px 0 #ffffffa6,0 4px 10px -2px #1f2a4a33}
+.sls{box-shadow:inset 0 0 0 1px #ffffff40,0 16px 32px -6px #1f2a4a52}
+nav .new .ic{background-image:var(--gloss);box-shadow:inset 0 1.5px 0 #ffffff80,0 8px 18px #e9513f59}
+nav{background:none;box-shadow:none}nav::after{background:linear-gradient(180deg,#fffffff7,#ffffffe6);box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffffd9,0 0 0 1px #1f2a4a12,0 18px 38px -6px #1f2a4a57}
+dialog:not(#shw){box-shadow:inset 0 1.5px 0 #fff,0 30px 70px -10px #1f2a4a80}
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav::after{-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}nav::before{content:none}dialog::backdrop{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--gl:#fff}nav::after{background:#fff}}
+</style>
 <dialog id="wsel"><div class="dh"><h2>選擇異常原因</h2><button data-x aria-label="關閉">×</button></div><div class="wh"><input class="inp" id="wq" type="search" placeholder="搜尋，例如：剝離、P60" aria-label="搜尋異常原因" autocomplete="off"><div class="chips" id="wc"></div><small id="wn"></small></div><div id="wl"></div></dialog>
 <dialog id="set"><div class="dh"><h2>設定</h2><button data-x aria-label="關閉">×</button></div><div class="db"><p class="hint" id="srcT"></p><button class="btn pri" id="bInst" hidden>安裝到手機桌面</button><button class="btn" id="bNw">編輯跑馬燈公告</button><button class="btn" data-a="imp">匯入 Excel 或還原備份</button><p class="hint">可選客退紀錄 Excel 或 TLI-CR 備份檔。異常原因已內建 316 個，有新增時再匯入清單 Excel。重新匯入時，你填的五關內容會保留。Excel 裡的單價不會存入。</p><button class="btn" id="bBak">備份全部資料和照片</button><button class="btn" id="bCsv">匯出處理結果（Excel 可開）</button><button class="btn" id="bIcs">匯出到期日行事曆</button><div class="box" id="sO" style="padding:16px"><h2>OneDrive 自動儲存</h2><p class="hint" id="oS" style="white-space:pre-line"></p><button class="btn pri" id="bOne">連接公司 OneDrive</button><div><span class="lb">另存可直接打開的紀錄</span><div class="sg" id="rd"><button data-o="0">只存加密檔</button><button data-o="1">加存 Excel 表和照片</button></div><p class="hint" id="oX" style="margin:10px 0" hidden></p><a class="btn" id="oU" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" hidden>打開 Excel 紀錄</a></div><button class="btn txt red" id="bOff" hidden>中斷連接</button></div><div><span class="lb">金額顯示</span><div class="sg" id="amt"><button data-h="0">顯示</button><button data-h="1">隱藏</button></div></div><p class="hint" id="stw">這台裝置的資料用你的密碼加密。忘記密碼就無法打開，加密的備份也一樣。</p><button class="btn" id="bLock">鎖定</button><button class="btn txt red" id="bClr">清除這台裝置的全部資料</button></div></dialog>
 <dialog id="ask"><div class="db" style="padding-top:22px"><h2>還原備份</h2><p class="hint">輸入這份資料當時用的 TLI-CR 密碼。</p><div><label for="ap">備份密碼</label><input class="inp" id="ap" type="password" autocomplete="off"></div><button class="btn pri" id="aOk">還原</button><button class="btn txt" data-x>取消</button></div></dialog>
