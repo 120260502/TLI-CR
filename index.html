@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 【客訴退貨】只能上傳到 GitHub 的 TLI-CR 專案，檔名要改成 index.html。玻璃版 2026/12/31 第4版（跑馬燈在照片下方、膜捲圖不壓邊、頁尾公司資訊） -->
+<!-- 【客訴退貨】只能上傳到 GitHub 的 TLI-CR 專案，檔名要改成 index.html。玻璃版 2026/12/31 第4版（跑馬燈在照片下方、膜捲圖不壓邊、頁尾公司資訊），iPhone 修正 -->
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>TLI-CR 客訴退貨</title>
 <meta name="claude:search" content="TLI-CR 客訴退貨是手機 App 樣式的品管追蹤工具。以五關處理每件客訴或退貨：拍標籤帶入品名與規格、分析異常、計算良品與不良品卷數、分配繳庫倉別、改善與長期追蹤；另有今日待辦、統計圖表與資料檢查。米色底、青綠與深藍配色，首頁以膜捲圖呈現未結案件。需設定開啟密碼。Complaint and returns workflow, CAPA tracker, quality app.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
@@ -94,6 +94,9 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,5
 <style>.pk{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}.pk .no{color:#767c8c;font-weight:400}.pk svg{flex:none;color:var(--brand)}
 #wsel{height:88dvh}#wsel[open]{display:flex;flex-direction:column;overflow:hidden}.wh{padding:10px 20px 6px}#wl{overflow-y:auto;flex:1;padding:0 20px 24px;display:grid;align-content:start;gap:8px}.wo{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;min-height:52px;background:#fff;border-radius:16px;padding:8px 14px;font-size:17px;font-weight:600;box-shadow:0 1px 2px #1f2a4a14}.wo small{font-weight:700;color:var(--brand)}.wo[aria-pressed=true] small{color:#fff}</style>
 <style>
+/* 只給 iPhone／iPad 的修正，其他手機不受影響：日期欄不撐破、點輸入框畫面不放大、橫放字不變大 */
+@supports(-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}input[type=date],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%}input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}.viname{font-size:16px!important}}
+@media(max-width:340px){#bar b{font-size:17px}#bar img{width:118px}}
 /* ===== 玻璃質感：只加透光、亮邊、光澤、陰影；字型、字色、配色、排版都沿用上面 ===== */
 :root{--gl:linear-gradient(155deg,#fffffff2,#ffffff9e 62%,#ffffffd1);--gs:inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffffd9,inset 0 -12px 22px -10px #ffffffe6,0 0 0 1px #1f2a4a0f,0 2px 5px #1f2a4a12,0 14px 30px -6px #1f2a4a29;--gloss:linear-gradient(180deg,#ffffff38,#ffffff12 48%,#fff0 50%,#0000000f);--gb:inset 0 1.5px 0 #ffffff80,inset 0 0 0 1px #ffffff2e,0 8px 18px -5px #1f2a4a59;--hero:inset 0 1.5px 0 #ffffff8c,inset 0 0 0 1px #ffffff33,0 16px 30px -8px #1f2a4a61;--tile:linear-gradient(180deg,#ffffff9e,#ffffff1f 55%,#ffffff4d);--ts:inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffff99,0 6px 14px -4px #1f2a4a29}
 .box,.c,.tools,.pan,.emp,.lot,.wo:not([aria-pressed=true]),.cash{background:var(--gl);box-shadow:var(--gs)}.nw{box-shadow:var(--gs)}.nw:not(.al){background:var(--gl)}.nw.al{background-image:var(--tile)}

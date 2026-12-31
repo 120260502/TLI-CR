@@ -180,7 +180,7 @@ merge:o=>merge(o),ask:(j,tag)=>{bk={cloud:j,tag};$('ap').value='';$('ask').showM
 show:(s,m)=>{const b=$('cloud');b.className='cl '+s;b.setAttribute('aria-label','OneDrive：'+(m||({ok:'已同步',off:'未連接'})[s]||s));if($('set').open)info()}});
 /* 當月異常照片輪播、跑馬燈、教育訓練播放。畫面不放客戶、單號、訂單和金額 */
 async function purl(p){if(!URLS[p]){let b=await DB.get('p:'+p);if(!b&&(b=await SY.photo(p)))await DB.put('p:'+p,b);const u=await unseal(KEY,b);URLS[p]=u}return URLS[p]}
-const Show=(()=>{let mon='',home=[],hi=0,hold=false,off=false,L=[],i=0,play=true,t0=0,wired=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ml=m=>+m.slice(5)+' 月',P=(p)=>`<svg class="i" viewBox="0 0 24 24">${p?'<path d="M8 5v14M16 5v14"/>':'<path d="M8 5l11 7-11 7z"/>'}</svg>`;
+const Show=(()=>{let mon='',home=[],hi=0,hold=false,sw=false,off=false,L=[],i=0,play=true,t0=0,wired=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ml=m=>+m.slice(5)+' 月',P=(p)=>`<svg class="i" viewBox="0 0 24 24">${p?'<path d="M8 5v14M16 5v14"/>':'<path d="M8 5l11 7-11 7z"/>'}</svg>`;
 const list=()=>all().flatMap(c=>(W(c.id).pics||[]).map(p=>({p,c,m:(c.open||'').slice(0,7)}))).filter(x=>x.m).sort((a,b)=>b.c.open.localeCompare(a.c.open)),months=()=>uq(list().map(x=>x.m)).sort().reverse();
 const sub=c=>[c.prod||'未填品名',c.size].filter(Boolean).join('　');
 const load=async(im,p)=>{try{im.src=await purl(p)}catch{im.alt='照片讀取失敗'}};
@@ -194,14 +194,14 @@ $('shT').querySelectorAll('img').forEach((im,k)=>load(im,home[k].p));$('shD').in
 /* 一行放得下就不跑，直接完整顯示 */
 function fitN(){const T=$('nwT'),b=T.parentNode;if(!b.clientWidth)return;T.classList.remove('st');T.classList.toggle('st',T.firstElementChild&&T.firstElementChild.offsetWidth-90<=b.clientWidth)}addEventListener('resize',fitN);
 const dot=()=>$('shD').querySelectorAll('[data-dt]').forEach((b,k)=>k==hi?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
-const to=k=>{const T=$('shT'),n=home.length;hi=(k+n)%n;T.scrollTo({left:hi*T.clientWidth,behavior:calm||hi==0&&k>=n?'auto':'smooth'});t0=Date.now();dot()};
+const to=k=>{sw=false;const T=$('shT'),n=home.length;hi=(k+n)%n;T.scrollTo({left:hi*T.clientWidth,behavior:calm||hi==0&&k>=n?'auto':'smooth'});t0=Date.now();dot()};
 /* 教育訓練播放 */
 function open(id,m){L=list();const M=months();$('swM').innerHTML=M.map(x=>`<option value="${x}">${x.replace('-',' 年 ').replace(/ 0/,' ')} 月</option>`).join('');$('swM').value=m||mon;play=!calm;pick(id);if(!$('shw').open)$('shw').showModal()}
 function pick(id){L=list().filter(x=>x.m==$('swM').value);i=Math.max(0,L.findIndex(x=>x.p==id));slide()}
 function slide(){if(!L.length)return;i=(i+L.length)%L.length;t0=Date.now();const x=L[i],c=x.c,w=W(c.id),im=$('swI');im.removeAttribute('src');im.alt=why(c)+' 照片';purl(x.p).then(u=>{if(L[i]==x)im.src=u}).catch(()=>{if(L[i]==x)im.alt='照片讀取失敗'});const nx=L[(i+1)%L.length];if(nx!=x)purl(nx.p).catch(()=>{});
 const R=[['問題分析',w.ana],['重整方法',w.rM],['研討結論',w.meet=='是'?w.meR:''],['新增點檢',w.ck=='是'?w.ckI:'']].filter(r=>String(r[1]||'').trim());$('swX').innerHTML=`<h2>${esc(why(c))}${w.whyN?'（'+esc(w.whyN)+'）':''}</h2><p>${esc(sub(c))}</p>${R.map(([a,b])=>`<div><b>${a}</b><p>${esc(b)}</p></div>`).join('')||'<p class="em">還沒填問題分析和改善內容。</p>'}`;$('swX').scrollTop=0;$('swN').textContent=`${i+1}／${L.length}`;$('swP').innerHTML=P(play);$('swP').setAttribute('aria-label',play?'暫停':'播放')}
-function wire(){if(wired)return;wired=true;const T=$('shT');for(const e of['pointerdown','touchstart'])T.addEventListener(e,()=>hold=true,{passive:true});for(const e of['pointerup','pointercancel','touchend','touchcancel'])addEventListener(e,()=>{hold=false;t0=Date.now()},{passive:true});
-T.addEventListener('scroll',()=>{const k=Math.round(T.scrollLeft/(T.clientWidth||1));if(k!=hi&&hold){hi=k;dot()}},{passive:true});T.addEventListener('scrollend',()=>{hi=Math.min(home.length-1,Math.round(T.scrollLeft/(T.clientWidth||1)));dot()});
+function wire(){if(wired)return;wired=true;const T=$('shT');for(const e of['pointerdown','touchstart'])T.addEventListener(e,()=>{hold=sw=true},{passive:true});for(const e of['pointerup','pointercancel','touchend','touchcancel'])addEventListener(e,()=>{hold=false;t0=Date.now()},{passive:true});
+T.addEventListener('scroll',()=>{const k=Math.round(T.scrollLeft/(T.clientWidth||1));if(k!=hi&&(hold||sw)){hi=k;dot()}},{passive:true});T.addEventListener('scrollend',()=>{hi=Math.min(home.length-1,Math.round(T.scrollLeft/(T.clientWidth||1)));dot()});
 T.onclick=e=>{const b=e.target.closest('[data-sl]');if(b)open(home[b.dataset.sl].p)};$('shP').onclick=()=>open(home[0]?.p);$('shD').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dt)to(+b.dataset.dt);else{off=!off;b.innerHTML=P(!off);t0=Date.now()}};
 $('swM').onchange=()=>pick();$('swP').onclick=()=>{play=!play;slide()};$('swL').onclick=()=>{i--;slide()};$('swR').onclick=()=>{i++;slide()};$('swC').onclick=()=>{const id=L[i].c.id;$('shw').close();openC(id,2)};
 let x0=null;const F=$('swF');F.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});F.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(x0!=null&&Math.abs(d)>45){i+=d<0?1:-1;slide()}x0=null},{passive:true});$('shw').addEventListener('keydown',e=>{if(e.target.id=='swM')return;const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){i+=k;slide()}});
