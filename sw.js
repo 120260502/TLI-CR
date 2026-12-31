@@ -1,4 +1,4 @@
-const C='tlicr-15',B='ocrdata-1',F=['./','lib.js','ocr.js','ocr-worker.js','sync.js','app.js','logo.webp','manifest.webmanifest','icon-192.png','icon-512.png'],O=['ocr-run.js','ocr-run.mjs','ocr-run.wasm','ocr-det.onnx','ocr-rec.onnx','ocr-dict.txt'];
+const C='tlicr-16',B='ocrdata-1',F=['./','lib.js','ocr.js','ocr-worker.js','sync.js','app.js','logo.webp','manifest.webmanifest','icon-192.png','icon-512.png'],O=['ocr-run.js','ocr-run.mjs','ocr-run.wasm','ocr-det.onnx','ocr-rec.onnx','ocr-dict.txt'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const x of await caches.keys())if(x.startsWith('tlicr-')&&x!==C||x.startsWith('ocrdata-')&&x!==B)await caches.delete(x);await clients.claim()})()));
 // 程式先抓新版，沒網路才用存檔；辨識資料很大，第一次辨識時下載一次，之後更新 App 也不用重抓
