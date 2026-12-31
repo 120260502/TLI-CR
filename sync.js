@@ -18,10 +18,10 @@ async function once(){const S=X.S(),y=S.sy;let m=await meta(F);if(m&&m.cTag!==y.
 const used=X.photos();for(const id of used)if(!y.p[id]){const b=await DB.get('p:'+id);if(!b)continue;await put('備份/照片/'+id+'.json',JSON.stringify(enc(b)));y.p[id]=1;await X.quiet()}
 if(S.ui.open)await readable(used);const n=X.ver(),body=JSON.stringify({app:'tli-cr',v:2,at:new Date().toISOString(),salt:b64(X.salt()),state:enc(await seal(X.key(),X.cloud()))}),m2=await meta(F);if((m2?.cTag||'')!==(m?.cTag||''))return once();const r=await put(F,body);y.tag=r.cTag;y.at=new Date().toISOString();await X.quiet();if(X.ver()!==n)again=true;return true}
 /* 可直接打開的紀錄（設定裡開啟才有） */
-async function readable(){const y=X.S().sy;for(const f of X.files()){if(y.r[f.n]===f.h)continue;await put(f.n,await f.b(),f.t);y.r[f.n]=f.h}await X.quiet()}
+async function readable(){const y=X.S().sy;for(const f of X.files()){if(y.r[f.n]===f.h)continue;const r=await put(f.n,await f.b(),f.t);y.r[f.n]=f.h;if(f.t=='text/csv'){y.csv=new Date().toISOString();y.url=r?.webUrl||''}}await X.quiet()}
 async function go(){if(!X.key()||!tok)return;if(run){again=true;return run}clearTimeout(tm);tm=null;run=(async()=>{try{if(!navigator.onLine)return set('wait','沒有網路，連線後會自動上傳');set('busy','同步中');do{again=false;if(!await once())return}while(again&&X.key());last=Date.now();set('ok')}catch(e){if(!X.key())return;if(e instanceof Auth)set('auth','登入過期，點雲朵重新連接');else{set('wait',e.message=='Failed to fetch'?'連不上 OneDrive，稍後再試':e.message);tm=setTimeout(go,6e4)}}finally{run=null}})();return run}
 const soon=()=>{if(!tok||st=='ask'||st=='auth')return;if(st!='busy')set('wait','等待上傳');if(run){again=true;return}if(!tm)tm=setTimeout(go,Math.max(6e3,2e4-(Date.now()-last)))};
-return{connect,go,soon,get state(){return st},get msg(){return msg},get who(){return tok?.who||''},
+return{connect,go,soon,redo(){X.S().sy.r={};return go()},get state(){return st},get msg(){return msg},get who(){return tok?.who||''},
 async start(){const e=back?await back:'';back=null;if(tok)await keep();else{const b=await DB.get('tok');if(b)try{tok=await unseal(X.key(),b)}catch{}}if(e){X.toast('OneDrive 連接失敗：'+e.split('\n')[0].slice(0,140));if(!tok)return set('off')}if(tok)go();else set('off')},
 async photo(id){if(!tok)return null;const m=await meta('備份/照片/'+id+'.json');return m?dec(await(await down(m)).json()):null},
 stop(){tok=null;clearTimeout(tm);tm=null;set('off')},async off(){await DB.del('tok');tok=null;clearTimeout(tm);tm=null;set('off')},rekey:keep}};
